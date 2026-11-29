@@ -69,5 +69,6 @@ function pageStart(string $title, string $section): void {
     echo '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
         <title>' . e($title) . ' | MINATO Wholesale</title>
         <link rel="stylesheet" href="' . e(url('/assets/style.css')) . '">
+        <script defer src="' . e(url('/assets/app.js')) . '"></script>
 }
 ?>
