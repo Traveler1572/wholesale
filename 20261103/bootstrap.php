@@ -72,5 +72,6 @@ function pageStart(string $title, string $section): void {
         <script defer src="' . e(url('/assets/app.js')) . '"></script></head>
         <body><aside><a class="brand" href="' . e(url('/app/dashboard.php')) . '">
         <span class="brand-icon">M</span><span>MINATO<small>WHOLESALE SYSTEM</small></span></a>
+        <div class="nav-caption">WORKSPACE</div><nav>';
 }
 ?>
