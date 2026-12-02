@@ -74,5 +74,6 @@ function pageStart(string $title, string $section): void {
         <span class="brand-icon">M</span><span>MINATO<small>WHOLESALE SYSTEM</small></span></a>
         <div class="nav-caption">WORKSPACE</div><nav>';
             foreach ($nav as $key => [$path,$label,$num])
+                echo '<a class="' . ($key === $section ? 'active' : '') . '" href="' . e(url($path)) . '"><span>' . $num . '</span>' . e($label) . '</a>';
 }
 ?>
