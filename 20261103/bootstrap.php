@@ -73,5 +73,6 @@ function pageStart(string $title, string $section): void {
         <body><aside><a class="brand" href="' . e(url('/app/dashboard.php')) . '">
         <span class="brand-icon">M</span><span>MINATO<small>WHOLESALE SYSTEM</small></span></a>
         <div class="nav-caption">WORKSPACE</div><nav>';
+            foreach ($nav as $key => [$path,$label,$num])
 }
 ?>
