@@ -76,5 +76,6 @@ function pageStart(string $title, string $section): void {
             foreach ($nav as $key => [$path,$label,$num])
                 echo '<a class="' . ($key === $section ? 'active' : '') . '" href="' . e(url($path)) . '"><span>' . $num . '</span>' . e($label) . '</a>';
                 echo '</nav><div class="sidebar-bottom"><span class="live-dot"></span> 架空データ・デモ環境<br>
+                <small>MINATO / Operations v1.0</small></div></aside>
 }
 ?>
