@@ -75,5 +75,6 @@ function pageStart(string $title, string $section): void {
         <div class="nav-caption">WORKSPACE</div><nav>';
             foreach ($nav as $key => [$path,$label,$num])
                 echo '<a class="' . ($key === $section ? 'active' : '') . '" href="' . e(url($path)) . '"><span>' . $num . '</span>' . e($label) . '</a>';
+                echo '</nav><div class="sidebar-bottom"><span class="live-dot"></span> 架空データ・デモ環境<br>
 }
 ?>
