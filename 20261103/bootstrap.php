@@ -80,5 +80,6 @@ function pageStart(string $title, string $section): void {
                 <main><header><div><span class="eyebrow">OPERATIONS / ' . strtoupper(e($section)) . '</span>
                 <h1>' . e($title) . '</h1></div><div class="account"><span>' . e($_SESSION['user']['name']) . '<small>' .
                  date('Y.m.d') . '</small></span>'
+                 . actionForm('logout','ログアウト',[],'text-button')
 }
 ?>
