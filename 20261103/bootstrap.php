@@ -81,5 +81,6 @@ function pageStart(string $title, string $section): void {
                 <h1>' . e($title) . '</h1></div><div class="account"><span>' . e($_SESSION['user']['name']) . '<small>' .
                  date('Y.m.d') . '</small></span>'
                  . actionForm('logout','ログアウト',[],'text-button') . '</div></header>';
+                    if (isset($_SESSION['flash'])) { [$m,$t] = $_SESSION['flash']; unset($_SESSION['flash'])};
 }
 ?>
