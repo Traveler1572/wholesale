@@ -85,3 +85,4 @@ function pageStart(string $title, string $section): void {
                         echo '<div role="status" class="notice ' . e($t) . '">' . e($m) . '</div>'; }
                         }
                     function pageEnd(): void { echo '<footer>MINATO Wholesale <span>架空の卸売業務システム</span></footer></main></body></html>'; }
+                    function tableStart(array $headers): void { echo '<div class="table-wrap"<table><thead><tr>'; foreach}
