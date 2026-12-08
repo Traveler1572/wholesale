@@ -84,3 +84,4 @@ function pageStart(string $title, string $section): void {
                     if (isset($_SESSION['flash'])) { [$m,$t] = $_SESSION['flash']; unset($_SESSION['flash']);
                         echo '<div role="status" class="notice ' . e($t) . '">' . e($m) . '</div>'; }
                         }
+                    function pageEnd(): void { echo '<footer>MINATO Wholesale <span>架空の卸売業務システム</span></footer></main></body></html>'; }
