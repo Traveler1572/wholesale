@@ -87,4 +87,4 @@ function pageStart(string $title, string $section): void {
                     function pageEnd(): void { echo '<footer>MINATO Wholesale <span>架空の卸売業務システム</span></footer></main></body></html>'; }
                     function tableStart(array $headers): void { echo '<div class="table-wrap"<table><thead><tr>'; foreach
                     ($headers as $h) echo '<th>' . e($h) . '</th>'; echo '</tr></thead><tbody>'; }
-                    function tableEnd(int $count, int $cols): void
+                    function tableEnd(int $count, int $cols): void { if (!$count) echo '<tr><td colspan="' . $cols . '"
