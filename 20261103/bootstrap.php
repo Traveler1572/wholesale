@@ -88,3 +88,4 @@ function pageStart(string $title, string $section): void {
                     function tableStart(array $headers): void { echo '<div class="table-wrap"<table><thead><tr>'; foreach
                     ($headers as $h) echo '<th>' . e($h) . '</th>'; echo '</tr></thead><tbody>'; }
                     function tableEnd(int $count, int $cols): void { if (!$count) echo '<tr><td colspan="' . $cols . '"
+                    class="empty">該当するデータはありません。</td></tr>'; echo '</tbody></table></div>'; }
