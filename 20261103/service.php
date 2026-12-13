@@ -2,4 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/bootstrap.php';
 function documentNo(string $prefix): string { return $prefix . '-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4))); }
+function transaction(callable $fn) {
+    
+}
 ?>
