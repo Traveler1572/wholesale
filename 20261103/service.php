@@ -5,5 +5,6 @@ function documentNo(string $prefix): string { return $prefix . '-' . date('Ymd')
 function transaction(callable $fn) {
     $pdo = db(); $pdo->beginTransaction();
     try { $result = $fn(); $pdo->commit(); return $result; }
+    catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $e; }
 }
 ?>
