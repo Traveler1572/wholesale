@@ -7,4 +7,7 @@ function transaction(callable $fn) {
     try { $result = $fn(); $pdo->commit(); return $result; }
     catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $e; }
 }
+function logBatch(string $type, int $count, string $message, string $status = 'success'): int {
+    
+}
 ?>
