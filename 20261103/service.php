@@ -11,4 +11,7 @@ function logBatch(string $type, int $count, string $message, string $status = 's
     query('INSERT INTO batch_execution_history(batch_type,status,processed_count,message,executed_by) VALUES(?,?,?,?,?)', [$type,$status,$count,$message,$_SESSION['user']['name'] ?? 'system']);
     return (int)db()->lastInsertId();
 }
+function createOrder(array $input): int {
+    
+}
 ?>
