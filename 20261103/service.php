@@ -14,5 +14,6 @@ function logBatch(string $type, int $count, string $message, string $status = 's
 function createOrder(array $input): int {
     $customer = positiveInt($input['customer_id'] ?? 0,'得意先');
     $delivery = validDate((string)($input['delivery_date'] ?? ''));
+    if ($delivery < date('Y-m-d')) throw new DomainException('納品希望日は本日以降の日付を指定してください。');
 }
 ?>
