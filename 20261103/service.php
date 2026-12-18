@@ -12,6 +12,7 @@ function logBatch(string $type, int $count, string $message, string $status = 's
     return (int)db()->lastInsertId();
 }
 function createOrder(array $input): int {
-    $customer = positiveInt($input['custom_id'] ?? 0, '得意先');
+    $customer = positiveInt($input['customer_id'] ?? 0,'得意先');
+    $delivery = validDate((string)($input['delivery_date'] ?? ''));
 }
 ?>
