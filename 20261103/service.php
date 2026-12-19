@@ -16,5 +16,6 @@ function createOrder(array $input): int {
     $delivery = validDate((string)($input['delivery_date'] ?? ''));
     if ($delivery < date('Y-m-d')) throw new DomainException('納品希望日は本日以降の日付を指定してください。');
     $note = trim((string)($input['note'] ?? ''));
+    if (mb_strlen($note) > 500) throw new DomainException('備考は500文字以内で入力してください。');
 }
 ?>
