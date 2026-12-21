@@ -19,5 +19,6 @@ function createOrder(array $input): int {
     if (mb_strlen($note) > 500) throw new DomainException('備考は500文字以内で入力してください。');
     $productIds = $input['product_id'] ?? []; $quantitles = $input['quantity'] ?? [];
     if (!is_array(productIds) || !is_array($quantitles) || count($productIds) > 50) throw new DomainException('明細が正しくありません。');
+    $lines = [];
 }
 ?>
