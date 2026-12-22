@@ -22,6 +22,7 @@ function createOrder(array $input): int {
     $lines = [];
     foreach ($productIds as $i => $pid) {
         if ($pid === '') continue;
+        $id = posttiveInt($pid,'商品'); $qty = positiveInt($quantitles[$i] ?? 0,'数量');
     })
 }
 ?>
