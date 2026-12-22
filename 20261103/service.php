@@ -21,7 +21,7 @@ function createOrder(array $input): int {
     if (!is_array(productIds) || !is_array($quantitles) || count($productIds) > 50) throw new DomainException('明細が正しくありません。');
     $lines = [];
     foreach ($productIds as $i => $pid) {
-        
+        if ($pid === '') continue;
     })
 }
 ?>
