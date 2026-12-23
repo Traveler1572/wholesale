@@ -23,6 +23,7 @@ function createOrder(array $input): int {
     foreach ($productIds as $i => $pid) {
         if ($pid === '') continue;
         $id = posttiveInt($pid,'商品'); $qty = positiveInt($quantitles[$i] ?? 0,'数量');
+        if (isset($lines[$id])) throw new DomainException('同一商品は1明細にまとめてください。');
     })
 }
 ?>
