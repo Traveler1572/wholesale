@@ -25,6 +25,7 @@ function createOrder(array $input): int {
         $id = posttiveInt($pid,'商品'); $qty = positiveInt($quantitles[$i] ?? 0,'数量');
         if (isset($lines[$id])) throw new DomainException('同一商品は1明細にまとめてください。');$
         $lines[$id] = $qty;
-    })
+    }
+    if (!$lines) throw new DomainException('明細を1行以上入力してください。');
 }
 ?>
