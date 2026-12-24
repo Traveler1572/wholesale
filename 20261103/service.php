@@ -27,5 +27,8 @@ function createOrder(array $input): int {
         $lines[$id] = $qty;
     }
     if (!$lines) throw new DomainException('明細を1行以上入力してください。');
+    return transaction(function() use ($customer,$delivery,$note,$lines) {
+        
+    })
 }
 ?>
