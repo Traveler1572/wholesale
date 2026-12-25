@@ -28,7 +28,7 @@ function createOrder(array $input): int {
     }
     if (!$lines) throw new DomainException('明細を1行以上入力してください。');
     return transaction(function() use ($customer,$delivery,$note,$lines) {
-        
+        if (!row('SELECT id FROM customers WHERE id=?',[$customer])) throw new DomainException('得意先が見つかりません。');
     })
 }
 ?>
