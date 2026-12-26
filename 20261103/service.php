@@ -31,6 +31,9 @@ function createOrder(array $input): int {
         if (!row('SELECT id FROM customers WHERE id=?',[$customer])) throw new DomainException('得意先が見つかりません。');
         query('INSERT INTO orders(order_no,customer_id,order_date,delivery_date,note) VALUES(?,?,CURDATE(),?,?)',[documentNo('ORD'),$customer,$delivery,$note]);
         $orderId = (int)db()->lastInsertId();
+        foreach ($lines as $pid=>$qty) {
+            
+        }
     })
 }
 ?>
