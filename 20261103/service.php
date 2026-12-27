@@ -33,6 +33,7 @@ function createOrder(array $input): int {
         $orderId = (int)db()->lastInsertId();
         foreach ($lines as $pid=>$qty) {
             $p = row('SELECT price FROM products WHERE id=?',[$pid]);
+            if (!$p) throw new DomainException('商品が見つかりません');
         }
     })
 }
