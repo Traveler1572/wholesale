@@ -32,7 +32,7 @@ function createOrder(array $input): int {
         query('INSERT INTO orders(order_no,customer_id,order_date,delivery_date,note) VALUES(?,?,CURDATE(),?,?)',[documentNo('ORD'),$customer,$delivery,$note]);
         $orderId = (int)db()->lastInsertId();
         foreach ($lines as $pid=>$qty) {
-            
+            $p = row('SELECT price FROM products WHERE id=?',[$pid]);
         }
     })
 }
