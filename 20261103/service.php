@@ -40,6 +40,8 @@ function createOrder(array $input): int {
     });
 }
 function allocateOrder(int $orderId): void {
-    
+    transaction(function() use ($orderId) {
+        
+    })
 }
 ?>
