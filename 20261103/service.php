@@ -37,6 +37,9 @@ function createOrder(array $input): int {
             query('INSERT INTO order_details(order_id,product_id,quantity,unit_price) VALUES(?,?,?,?)',[$orderId,$pid,$qty,$p['price']]);
         }
         return $orderId;
-    })
+    });
+}
+function allocateOrder(int $orderId): void {
+    
 }
 ?>
