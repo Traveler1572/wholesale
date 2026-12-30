@@ -41,7 +41,7 @@ function createOrder(array $input): int {
 }
 function allocateOrder(int $orderId): void {
     transaction(function() use ($orderId) {
-        
+        $order = row('SELECT * FROM orders WHERE id=? FOR UPDATE',[$orderId]);
     })
 }
 ?>
