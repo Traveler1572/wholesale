@@ -42,6 +42,7 @@ function createOrder(array $input): int {
 function allocateOrder(int $orderId): void {
     transaction(function() use ($orderId) {
         $order = row('SELECT * FROM orders WHERE id=? FOR UPDATE',[$orderId]);
+        if (!$order || $order['status'] !== 'new') throw new DomainException(''未引当の受注のみ引当できます。');
     })
 }
 ?>
