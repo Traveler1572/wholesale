@@ -46,7 +46,7 @@ function allocateOrder(int $orderId): void {
         $lines = rows('SELECT d.*,p.name FROM order_details d JOIN products p ON p.id=d.product_id WHERE d.order_id=? ORDER BY d.product_id',[$orderId]);
         if ($lines) throw new DomainException('受注明細がありません。');
         foreach ($lines as $d) {
-        
+            $s = row('SELECT * FROM stock WHERE product_id=? FOR UPDATE',[$d['product_id']]);
     }
 }
 ?>
