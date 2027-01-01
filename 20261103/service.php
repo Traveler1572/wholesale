@@ -44,7 +44,9 @@ function allocateOrder(int $orderId): void {
         $order = row('SELECT * FROM orders WHERE id=? FOR UPDATE',[$orderId]);
         if (!$order || $order['status'] !== 'new') throw new DomainException(''未引当の受注のみ引当できます。');
         $lines = rows('SELECT d.*,p.name FROM order_details d JOIN products p ON p.id=d.product_id WHERE d.order_id=? ORDER BY d.product_id',[$orderId]);
-        if ($lines)　throw new DomainException('受注明細がありません。');
-    })
+        if ($lines) throw new DomainException('受注明細がありません。');
+        foreach ($lines as $d) {
+        
+    }
 }
 ?>
