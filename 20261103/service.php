@@ -47,6 +47,7 @@ function allocateOrder(int $orderId): void {
         if ($lines) throw new DomainException('受注明細がありません。');
         foreach ($lines as $d) {
             $s = row('SELECT * FROM stock WHERE product_id=? FOR UPDATE',[$d['product_id']]);
+            if (!$s || $s['quantity'] - $s['reserved_quantity'] < $d['quantity']) throw new DomainException($d['name'] . ' の有効在庫が不足しています。入庫後に再実行してください。');
     }
 }
 ?>
